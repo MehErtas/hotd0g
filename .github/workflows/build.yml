@@ -8,7 +8,7 @@ jobs:
     runs-on: macos-latest
     env:
       KIND: -project            # or -workspace
-      FILE: poc\hotd0g.xcodeproj     # or MyApp.xcworkspace
+      FILE: poc/hotd0g.xcodeproj     # or MyApp.xcworkspace
       SCHEME: hotd0g
     steps:
       - uses: actions/checkout@v4
