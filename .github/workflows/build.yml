@@ -18,9 +18,12 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
         
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_VERSION.app
+        
       - name: Show schemes
         run: xcodebuild -list "$KIND" "$FILE"
-
+        
       - name: Build
         run: |
           xcodebuild build "$KIND" "$FILE" -scheme "$SCHEME" \
