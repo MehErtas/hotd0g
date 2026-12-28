@@ -15,6 +15,9 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Show Xcode version
+        run: xcodebuild -version
+        
       - name: Show schemes
         run: xcodebuild -list "$KIND" "$FILE"
 
