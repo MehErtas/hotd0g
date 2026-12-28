@@ -18,6 +18,9 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
         
+      - name: List Xcodes
+        run: ls -d /Applications/Xcode*.app        
+      
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_VERSION.app
         
