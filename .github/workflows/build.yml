@@ -5,7 +5,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     env:
       KIND: -project            # or -workspace
       FILE: poc/hotd0g.xcodeproj     # or MyApp.xcworkspace
