@@ -23,13 +23,26 @@ final class Console: ObservableObject {
     }
 }
 
+struct CompatNavigationStack<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if #available(iOS 16.0, *) {
+            NavigationStack { content() }
+        } else {
+            NavigationView { content() }
+                .navigationViewStyle(.stack)
+        }
+    }
+}
+
 struct ContentView: View {
     @StateObject private var console = Console()
     @State private var path = "/private/var/mobile/Media"
     @State private var connected = false
 
     var body: some View {
-        NavigationStack {
+        CompatNavigationStack {
             Form {
                 Section("Target Path") {
                     TextField("Target", text: $path)
@@ -67,7 +80,7 @@ struct ContentView: View {
                                 .id("bottom")
                         }
                         .frame(height: 280)
-                        .onChange(of: console.output) { _, _ in
+                        .onChange(of: console.output) { _ in
                             withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
                         }
                     }
